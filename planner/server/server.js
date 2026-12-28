@@ -179,6 +179,10 @@ const api = {
     else { need(BY_ID[b.recipe], 'Unknown recipe'); run('INSERT INTO plan VALUES(?,?,?) ON CONFLICT DO UPDATE SET recipe=excluded.recipe', b.date, b.meal, b.recipe); }
     return {};
   },
+  'PUT /plan/variant': ({ body: b }) => {
+    const sun = sundayOf(b.week), a = BY_ID[b.from], z = BY_ID[b.to]; need(a?.group && z?.group && a.group.id === z.group.id, 'Those are not variants of one recipe');
+    return { changed: Number(run('UPDATE plan SET recipe=? WHERE recipe=? AND date>? AND date<=?', z.id, a.id, sun, addDays(sun, 7)).changes) };
+  },
   'POST /plan/week': ({ body: b }) => {
     const sun = sundayOf(b.week), to = addDays(sun, 7);
     tx(() => {

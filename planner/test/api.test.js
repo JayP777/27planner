@@ -45,6 +45,11 @@ test('full flow', async () => {
   const slot = async () => (await call('GET', 'plan?from=2027-01-12&to=2027-01-12', null, b)).j.find(x => x.meal === 'D').recipe;
   assert.equal(await slot(), 'lentil'); assert.equal((await call('POST', 'plan/week', { week: '2027-01-10', menu: 'reset' }, a)).s, 200); assert.notEqual(await slot(), 'lentil');
   assert.equal((await call('PUT', 'plan', { date: '2027-01-12', meal: 'D', recipe: 'constructor' }, a)).s, 400);
+  // changing a variant touches only that recipe in that week
+  const muffins = async (from, to) => (await call('GET', `plan?from=${from}&to=${to}`, null, b)).j.filter(x => x.meal === 'B').map(x => x.recipe);
+  assert.equal((await call('PUT', 'plan/variant', { week: '2027-01-03', from: 'muffins', to: 'lentil' }, a)).s, 400);
+  assert.equal((await call('PUT', 'plan/variant', { week: '2027-01-03', from: 'muffins', to: 'muffins-choc' }, a)).j.changed, 4);
+  assert.deepEqual(await muffins('2027-01-04', '2027-01-06'), ['muffins-choc', 'berryoats', 'muffins-choc']); assert((await muffins('2027-01-11', '2027-12-31')).includes('muffins'));
   await call('PUT', 'tick', { week: '2027-01-10', item: 'onion', qty: 3 }, a); assert.equal((await call('GET', 'shop?week=2027-01-10', null, b)).j.ticks[0].qty, 3);
   // health sync: converted, and typed values win
   assert.equal((await call('GET', 'ha/sensors', null, a)).j.length, 3);

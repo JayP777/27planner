@@ -17,6 +17,7 @@ const nextPrep = d => { const s = add(d, (7 - dow(d)) % 7); return s < FIRST ? F
 
 /* ── state ── */
 const S = { me: null, home: null, ha: false, lib: null, by: {}, plan: {}, events: [], view: 'today', date: today(), month: today().slice(0, 7), week: nextPrep(today()), log: {}, shop: { ticks: {}, extras: [] }, filter: 'B', q: '', hide: false };
+try { S.ahead = localStorage.getItem('ahead') || 'all'; } catch { S.ahead = 'all'; }
 if (S.month < '2027-01') { S.month = '2027-01'; }
 const MEALS = { B: 'Breakfast', L: 'Lunch', D: 'Dinner', W: 'Infused water' };
 
@@ -129,7 +130,7 @@ function mealRow(d, m, ticks) {
   const r = slot(d, m); if (!r) return m === 'W' ? '' : `<div class="row"><span class="t"><span class="lab">${MEALS[m]}</span><b class="mute">Nothing planned</b></span><button class="link" data-act="swap" data-d="${d}" data-m="${m}">Add</button></div>`;
   const st = storage(r, d), ate = log(d)['ate:' + m], h = helping(r.id);
   return `<div class="row ${ticks && ate ? 'done' : ''}">${ticks && m !== 'W' ? `<input type="checkbox" data-act="ate" data-m="${m}" ${ate ? 'checked' : ''} aria-label="${MEALS[m]} eaten">` : ''}
-    <button class="t" data-act="recipe" data-id="${r.id}"><span class="lab">${MEALS[m]}</span><b>${esc(r.name)}</b><span class="mute small">${r.kcal * h} kcal each</span></button>
+    <button class="t" data-act="recipe" data-id="${r.id}" data-w="${prepOf(d)}"><span class="lab">${MEALS[m]}</span><b>${esc(r.name)}</b><span class="mute small">${r.kcal * h} kcal each</span></button>
     <span class="tag ${st}">${STORE[st]}</span><button class="link" data-act="swap" data-d="${d}" data-m="${m}" aria-label="Swap ${MEALS[m]}">Swap</button></div>`;
 }
 const eventRow = e => `<div class="row"><button class="t" data-act="event" data-id="${e.id}"><b>${e.time ? esc(e.time) + ' ' : ''}${esc(e.title)}</b><span class="mute small">${[e.shared ? 'Shared' : 'Only you', e.repeat && 'repeats ' + e.repeat, esc(e.note)].filter(Boolean).join(', ')}</span></button></div>`;
@@ -196,7 +197,7 @@ V.prep = {
     const row = b => {
       const by = {}; for (const d of [...new Set(b.days)].sort()) (by[storage(b.r, d)] ??= []).push(short(d));
       const k = 'prep:' + b.r.id, done = k in S.shop.ticks;
-      return `<div class="row ${done ? 'done' : ''}"><input type="checkbox" data-act="tick" data-k="${k}" data-q="1" ${done ? 'checked' : ''} aria-label="${esc(b.r.name)} done"><button class="t" data-act="recipe" data-id="${b.r.id}" data-p="${b.portions}"><span class="lab">${[...b.meals].map(m => MEALS[m]).join(' and ')}, ${num(b.portions)} servings</span><b>${esc(b.r.name)}</b>
+      return `<div class="row ${done ? 'done' : ''}"><input type="checkbox" data-act="tick" data-k="${k}" data-q="1" ${done ? 'checked' : ''} aria-label="${esc(b.r.name)} done"><button class="t" data-act="recipe" data-id="${b.r.id}" data-p="${b.portions}" data-w="${S.week}"><span class="lab">${[...b.meals].map(m => MEALS[m]).join(' and ')}, ${num(b.portions)} servings</span><b>${esc(b.r.name)}</b>
         <span class="small mute">${Object.entries(by).map(([s, ds]) => `${STORE[s]}: ${ds.join(', ')}`).join(' · ')}</span>${b.r.frz && by.freezer ? `<span class="small mute" style="display:block">${esc(b.r.frz)}</span>` : ''}${b.r.prepAhead ? `<span class="small mute" style="display:block">${esc(b.r.prepAhead)}</span>` : ''}</button><span class="mute small" style="white-space:nowrap">${mins(b.r.prep + b.r.cook)}</span></div>`;
     };
     const hands = cook.reduce((s, b) => s + b.r.prep, 0);
@@ -230,11 +231,20 @@ V.shop = {
   },
 };
 
-const recipeList = (m, q) => S.lib.recipes.filter(r => (m === 'A' || r.meals.includes(m)) && (!q || (r.name + ' ' + r.ing.map(i => S.lib.items[i.item].name).join(' ')).toLowerCase().includes(q.toLowerCase())));
-const recipeCards = (m, q, act, extra = '') => recipeList(m, q).map(r => `<button class="rc" data-act="${act}" data-id="${r.id}" ${extra}><span>${esc(r.name)}</span><span class="mute small">${r.kcal} kcal, ${mins(r.prep + r.cook)}${r.frz ? ', freezes' : ''}</span></button>`).join('') || '<p class="empty">No recipes match. Try an ingredient, like chicken.</p>';
+const family = r => r.group ? S.lib.recipes.filter(x => x.group?.id === r.group.id) : [r];
+const recipeList = (m, q) => S.lib.recipes.filter(r => (m === 'A' || r.meals.includes(m)) && (m === 'W' || S.ahead === 'all' || r.ahead === (S.ahead === 'yes')) && (!q || (r.name + ' ' + (r.group?.name || '') + ' ' + r.ing.map(i => S.lib.items[i.item].name).join(' ')).toLowerCase().includes(q.toLowerCase())));
+const aheadTag = r => r.meals.includes('W') ? '' : r.ahead ? '<span class="tag fridge">Meal prep</span>' : '<span class="tag fresh">Make on the day</span>';
+const aheadBar = m => m === 'W' ? '' : `<div class="chips" role="group" aria-label="Meal prep filter">${[['all', 'All'], ['yes', 'Meal prep'], ['no', 'Make on the day']].map(([k, n]) => `<button data-act="ahead" data-v="${k}" aria-pressed="${S.ahead === k}">${n}</button>`).join('')}</div>`;
+function recipeCards(m, q, act, extra = '') {               // one card per recipe; variants share a card
+  const seen = new Set();
+  return recipeList(m, q).filter(r => !r.group || !seen.has(r.group.id) && seen.add(r.group.id)).map(r => {
+    const f = family(r), many = f.length > 1, k = f.map(x => x.kcal), lo = Math.min(...k), hi = Math.max(...k);
+    return `<button class="rc" data-act="${many && act === 'setmeal' ? 'variants' : act}" data-id="${r.id}" ${extra}><span>${esc(many ? r.group.name : r.name)}${many ? `<span class="mute small" style="display:block;font-weight:400">${f.length} variants: ${esc(f.map(x => x.variant).join(', '))}</span>` : ''}</span><span class="mute small">${aheadTag(r)} ${lo === hi ? lo : lo + '–' + hi} kcal, ${mins(r.prep + r.cook)}${r.frz ? ', freezes' : ''}</span></button>`;
+  }).join('') || '<p class="empty">No recipes match. Try another filter or an ingredient, like chicken.</p>';
+}
 V.recipes = {
   html: () => head('Recipes', `${S.lib.recipes.length} recipes`) + `<input type="search" data-act="search" value="${esc(S.q)}" placeholder="Search by name or ingredient" aria-label="Search recipes">
-    <div class="chips">${[['B', 'Breakfast'], ['L', 'Lunch'], ['D', 'Dinner'], ['W', 'Infused water'], ['A', 'All']].map(([k, n]) => `<button data-act="filter" data-v="${k}" aria-pressed="${S.filter === k}">${n}</button>`).join('')}</div><div class="recipes" id="rl">${recipeCards(S.filter, S.q, 'recipe')}</div>`,
+    <div class="chips">${[['B', 'Breakfast'], ['L', 'Lunch'], ['D', 'Dinner'], ['W', 'Infused water'], ['A', 'All']].map(([k, n]) => `<button data-act="filter" data-v="${k}" aria-pressed="${S.filter === k}">${n}</button>`).join('')}</div>${aheadBar(S.filter)}<div class="recipes" id="rl">${recipeCards(S.filter, S.q, 'recipe')}</div>`,
 };
 
 /* ── charts: one measure each, one colour each ── */
@@ -297,16 +307,18 @@ function showRecipe(id, p = portions(id)) {
     const nm = S.lib.items[i.item].name; ing += `<li><span class="q">${ingQty(i, f)}</span><span>${esc(i.unit === 'ea' && i.qty * f <= 1 ? one(nm) : nm)}${i.note ? `<span class="mute">, ${esc(i.note)}</span>` : ''}${i.opt && i.qty !== null ? ' <span class="tag">optional</span>' : ''}</span></li>`;
   }
   const meal = ['L', 'D', 'B', 'W'].find(m => r.meals.includes(m));
-  openDlg(esc(r.name), `<div class="btns l" style="justify-content:space-between;align-items:center"><div class="stepper"><button class="icon" data-act="scale" data-id="${id}" data-p="${Math.max(1, p - 1)}" aria-label="Fewer servings">−</button><b>${num(p)}</b><button class="icon" data-act="scale" data-id="${id}" data-p="${p + 1}" aria-label="More servings">+</button><span class="mute small">servings<br>1 = 1 ${esc(r.unit)}</span></div><span class="mute small">${r.kcal} kcal per serving<br>${mins(r.prep)} prep, ${mins(r.cook)} cook</span></div>
+  const fam = family(r), was = S.from && S.by[S.from.id], swapTo = was && was.id !== id && was.group && was.group.id === r.group?.id;
+  const pick = fam.length < 2 ? '' : `<div class="chips" role="group" aria-label="Variant">${fam.map(x => `<button data-act="variant" data-id="${x.id}" data-p="${p}" aria-pressed="${x.id === id}">${esc(x.variant)}</button>`).join('')}</div>${swapTo ? `<button class="pri" data-act="usevariant" data-id="${id}" style="width:100%;margin-bottom:12px">Use this instead of ${esc(was.variant.toLowerCase())} for the week of ${dm(add(S.from.week, 1))}</button>` : ''}`;
+  openDlg(esc(r.name), `${pick}<div class="btns l" style="justify-content:space-between;align-items:center"><div class="stepper"><button class="icon" data-act="scale" data-id="${id}" data-p="${Math.max(1, p - 1)}" aria-label="Fewer servings">−</button><b>${num(p)}</b><button class="icon" data-act="scale" data-id="${id}" data-p="${p + 1}" aria-label="More servings">+</button><span class="mute small">servings<br>1 = 1 ${esc(r.unit)}</span></div><span class="mute small">${r.kcal} kcal per serving<br>${mins(r.prep)} prep, ${mins(r.cook)} cook</span></div>
     <h3>Ingredients</h3>${ing}</ul><h3>Method</h3><ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
     ${p !== r.serves ? `<p class="mute small">Times and tin sizes are for the original ${r.serves} servings. Check small batches early, and split big ones over more tins.</p>` : ''}
     ${r.tip ? `<p><b>Tip:</b> ${esc(r.tip)}</p>` : ''}${r.prepAhead ? `<p><b>Prep ahead:</b> ${esc(r.prepAhead)}</p>` : ''}${r.frz ? `<p><b>Freezing:</b> ${esc(r.frz)}</p>` : ''}
     ${W ? '' : `<label class="f">Helping per person, for both of you<select data-act="helping" data-id="${id}">${[1, 1.5, 2, 3].map(h => `<option value="${h}" ${helping(id) === h ? 'selected' : ''}>${h} × ${esc(r.unit)} (${Math.round(r.kcal * h)} kcal)${h === r.suggest ? ', suits this small serving' : ''}</option>`).join('')}</select></label>`}
     <form data-act="planit" data-id="${id}"><h3>Put it on a date</h3><div class="btns"><input type="date" name="date" value="${S.date < '2027-01-01' ? '2027-01-04' : S.date}" aria-label="Date" style="flex:1 1 150px;width:auto" required><select name="meal" aria-label="Meal" style="flex:1 1 120px;width:auto">${Object.entries(MEALS).filter(([k]) => W ? k === 'W' : k !== 'W').map(([k, n]) => `<option value="${k}" ${k === meal ? 'selected' : ''}>${n}</option>`).join('')}</select><button class="pri">Plan it</button></div></form>
-    <p class="small">${r.src ? `Based on the <a href="${r.src}" target="_blank" rel="noopener noreferrer">original recipe</a>${r.src2 ? ` and its <a href="${r.src2}" target="_blank" rel="noopener noreferrer">pot roast</a>` : ''} at Lose Weight By Eating.` : 'Based on your Lose Weight By Eating PDF.'}</p>`, Object.entries(MEALS).filter(([k]) => r.meals.includes(k)).map(x => x[1]).join(' or '));
+    <p class="small">${r.src ? `Based on the <a href="${r.src}" target="_blank" rel="noopener noreferrer">original recipe</a>${r.src2 ? ` and its <a href="${r.src2}" target="_blank" rel="noopener noreferrer">pot roast</a>` : ''} at Lose Weight By Eating.` : 'Based on your Lose Weight By Eating PDF.'}</p>`, Object.entries(MEALS).filter(([k]) => r.meals.includes(k)).map(x => x[1]).join(' or ') + ' ' + aheadTag(r));
 }
 function swapDlg(d, m) {
-  openDlg(`${MEALS[m]}, ${fmtD(d)}`, `<input type="search" data-act="swapsearch" data-d="${d}" data-m="${m}" placeholder="Search by name or ingredient" aria-label="Search">${slot(d, m) ? `<div class="btns l" style="margin:10px 0"><button data-act="setmeal" data-d="${d}" data-m="${m}" data-id="">Eating out, clear this meal</button></div>` : '<br><br>'}<div class="recipes" id="sl">${recipeCards(m, '', 'setmeal', `data-d="${d}" data-m="${m}"`)}</div>`, 'The shopping list and prep update by themselves');
+  openDlg(`${MEALS[m]}, ${fmtD(d)}`, `<input type="search" data-act="swapsearch" data-d="${d}" data-m="${m}" placeholder="Search by name or ingredient" aria-label="Search">${slot(d, m) ? `<div class="btns l" style="margin:10px 0"><button data-act="setmeal" data-d="${d}" data-m="${m}" data-id="">Eating out, clear this meal</button></div>` : ''}${aheadBar(m)}<div class="recipes" id="sl">${recipeCards(m, '', 'setmeal', `data-d="${d}" data-m="${m}"`)}</div>`, 'The shopping list and prep update by themselves');
 }
 function eventDlg(e) {
   openDlg(e.id ? 'Edit event' : 'New event', `<form data-act="saveevent" data-id="${e.id || ''}"><label class="f">Title<input name="title" maxlength="120" value="${esc(e.title)}" required></label><div class="trio" style="grid-template-columns:1fr 1fr"><label class="f">Date<input type="date" name="date" value="${e.date}" required></label><label class="f">Time (optional)<input type="time" name="time" value="${esc(e.time)}"></label></div>
@@ -327,7 +339,19 @@ const click = {
   gotoprep: b => { S.week = b.dataset.v; location.hash = 'prep'; },
   week: b => { S.week = b.dataset.v; return show(); },
   water: async b => { const d = S.date, r = await api('POST', 'water', { date: d, ml: +b.dataset.v }); (S.log[d] ??= {}).water = r.value; draw(); },
-  recipe: b => showRecipe(b.dataset.id, b.dataset.p ? +b.dataset.p : undefined),
+  recipe: b => { S.from = b.dataset.w ? { id: b.dataset.id, week: b.dataset.w } : null; showRecipe(b.dataset.id, b.dataset.p ? +b.dataset.p : undefined); },
+  variant: b => showRecipe(b.dataset.id, +b.dataset.p),
+  usevariant: async b => {
+    const r = await api('PUT', 'plan/variant', { week: S.from.week, from: S.from.id, to: b.dataset.id }); await loadPlan(); dlg.close(); draw();
+    toast(r.changed ? `Changed to ${S.by[b.dataset.id].name}. Prep and shopping are updated.` : 'That meal is no longer planned this week');
+  },
+  variants: b => { const { d, m, id } = b.dataset, r = S.by[id]; openDlg(esc(r.group.name), `<p>Which one for ${fmtD(d)}?</p><div class="recipes">${family(r).map(x => `<button class="rc" data-act="setmeal" data-d="${d}" data-m="${m}" data-id="${x.id}"><span>${esc(x.variant)}</span><span class="mute small">${x.kcal} kcal</span></button>`).join('')}</div><button class="link" data-act="swap" data-d="${d}" data-m="${m}">Back to all recipes</button>`); },
+  ahead: b => {
+    S.ahead = b.dataset.v; try { localStorage.setItem('ahead', S.ahead); } catch { /* private mode */ }
+    const box = $('#dlg [data-act=swapsearch]'); if (!dlg.open || !box) return draw();
+    for (const x of dlg.querySelectorAll('[data-act=ahead]')) x.setAttribute('aria-pressed', x.dataset.v === S.ahead);
+    const { d, m } = box.dataset; $('#sl').innerHTML = recipeCards(m, box.value, 'setmeal', `data-d="${d}" data-m="${m}"`);
+  },
   scale: b => showRecipe(b.dataset.id, +b.dataset.p),
   swap: b => swapDlg(b.dataset.d, b.dataset.m),
   setmeal: async b => { await api('PUT', 'plan', { date: b.dataset.d, meal: b.dataset.m, recipe: b.dataset.id || null }); await loadPlan(); dlg.close(); draw(); toast(b.dataset.id ? 'Meal changed. The shopping list is updated.' : 'Meal cleared'); },

@@ -167,7 +167,7 @@ R('eggcups', 'Veggie & Goat Cheese Egg Cups', 'B', EG, { serves: 6, kcal: 108, p
 - - bpepper
 0.25 c goat crumbled`, [
   'Heat the oven to 180°C (350°F) and spray a 12-cup muffin tin.', 'Share the chopped veg between the cups.', 'Whisk the eggs, whites, salt and pepper. Pour about 2 tbsp into each cup and top with a teaspoon of goat cheese.', 'Bake 20 minutes, then rest 5 minutes in the tin.']);
-R('scrambled', 'Oven Scrambled Eggs', 'B', EG, { serves: 4, kcal: 155, prep: 5, cook: 20, keep: 3, plan: false }, `
+R('scrambled', 'Oven Scrambled Eggs', 'B', EG, { serves: 4, kcal: 155, prep: 5, cook: 20, keep: 0, plan: false }, `
 1 T butter melted
 8 ea egg
 2 T milk
@@ -747,5 +747,22 @@ function parse(id, text) {
   return out;
 }
 for (const r of LIST) r.ing = parse(r.id, r.ing);
+
+// Meal prep: can be finished (or cooked, with only assembly left) on Sunday and still be good three or more days later.
+for (const r of LIST) r.ahead = !r.meals.includes('W') && (r.keep >= 3 || !!r.frz || !!r.shelf);
+
+// Variants of one recipe. Each keeps its own id, because planned meals are stored by id.
+const VARIANTS = {
+  muffins: ['Oatmeal Muffins', { muffins: 'Blueberry', 'muffins-lemon': 'Lemon blueberry', 'muffins-choc': 'Chocolate chip', 'muffins-cran': 'Cranberry' }],
+  granola: ['Homemade Granola', { granola: 'Basic', 'granola-cashew': 'Coconut cashew', 'granola-berry': 'Berry', 'granola-almond': 'Vanilla almond', 'granola-pecan': 'Cinnamon pecan' }],
+  oats: ['Overnight Oats', { oats: 'Pick your toppings', berryoats: 'Berry and almond butter' }],
+  wraps: ['Tortilla Lunch Wraps', { 'w-ranch': 'Ranch chicken', 'w-buffalo': 'Buffalo chicken', 'w-club': 'Turkey club', 'w-caesar': 'Caesar', 'w-greek': 'Vegan Greek hummus' }],
+  beefstew: ['Beef Stew', { beefstew: 'Slow cooker', 'beefstew-ip': 'Pressure cooker' }],
+  water: ['Infused Water', { 'd-lemonmint': 'Lemon mint', 'd-strawberry': 'Strawberry lemon mint', 'd-watermelon': 'Watermelon lime rosemary', 'd-cucumber': 'Lime cucumber mint rosemary', 'd-orange': 'Orange strawberry basil' }],
+};
+for (const [id, [name, members]] of Object.entries(VARIANTS)) for (const [rid, variant] of Object.entries(members)) {
+  const r = LIST.find(x => x.id === rid); if (!r) throw Error('unknown variant ' + rid);
+  r.group = { id, name }; r.variant = variant;
+}
 export const RECIPES = LIST;
 export const BY_ID = Object.assign(Object.create(null), Object.fromEntries(LIST.map(r => [r.id, r])));

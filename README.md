@@ -12,7 +12,7 @@ A small, private website for a household of two: meals for every day of 2027, Su
 | Health check | `GET /health` returns `{"ok":true}`, no login needed |
 | Data | One SQLite file, `/data/planner.db`, in the add-on's private storage |
 | Built with | Node 24, no npm packages, no build step |
-| Status | Version 1.0.0. The app is tested. The container build had not been tried on a Pi when this was written. |
+| Status | Version 1.1.0. Running on the owner's Pi behind Nginx Proxy Manager since 1.0.0. |
 
 ## Install on Home Assistant OS
 
@@ -47,6 +47,8 @@ Accounts, plan changes and tracking are kept across updates.
 - **Weeks.** Prep is on Sunday, and the food covers Monday to the next Sunday. The first prep day is 3 January 2027 and the last is 26 December 2027.
 - **Weekly pattern.** One breakfast, two lunches and two dinners. Week 1 and every 8th week after it use the household's own menu instead, with seven different dinners.
 - **Storage.** Each recipe has a fridge life (`keep`, in days). Later portions are marked for the freezer if the recipe freezes, otherwise "Make fresh". The Today page says what to move to the fridge the night before.
+- **Meal prep or make on the day.** A recipe counts as meal prep if it keeps for 3 days or more, freezes, or is shelf-stable. `recipes.js` works this out from `keep`, `frz` and `shelf`.
+- **Variants.** Recipes such as the muffins are grouped by the `VARIANTS` table in `recipes.js`. Each variant keeps its own id because planned meals are stored by id, so never rename or remove an id.
 - **Servings.** Every meal is scaled to 2 servings. That can be changed for the household in Settings, or per recipe.
 - **Shopping.** The list is worked out in the browser from the week's meals, so it is always up to date. Only the ticks and extra items are stored.
 - **Shared or private.** Meals, prep, shopping and shared events are common to everyone. Water, weight, steps, sleep, habits, notes and private events belong to one person.
@@ -108,6 +110,7 @@ npm test
 | The install fails while building | Read the Supervisor log. The Pi needs internet access to download `node:24-alpine` |
 | The add-on will not start because of the port | Something else uses 8127. Change the host port under **Network**, and in nginx |
 | "Too many tries" when signing in | Wait 15 minutes, or restart the add-on |
+| nginx shows 502 Bad Gateway | Set the proxy host's Scheme to `http`, not `https`, and use the Pi's IP address with port 8127 |
 | Everyone gets blocked together | nginx is not sending `X-Forwarded-For` |
 | Someone forgot their password | The admin resets it in Settings → People. There is no reset for the admin's own password, so keep it safe |
 | No health sensors found | Turn them on in the Home Assistant phone app, then press **Find my sensors** again |
