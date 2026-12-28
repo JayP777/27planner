@@ -21,6 +21,9 @@ test('plan covers every meal of the year', () => {
   for (const r of RECIPES.filter(r => r.plan)) assert(y.some(x => x[2] === r.id), r.id + ' never planned');
   for (const [d, m, id] of y) assert(BY_ID[id].meals.includes(m), `${d} ${id}`);
 });
+test('recipes are metric', () => {
+  for (const r of RECIPES) for (const t of [...r.steps, r.tip, r.frz, r.prepAhead, r.unit]) assert.doesNotMatch(t || '', /°F|\btbsp|\btsp|teaspoon|tablespoon|\boz\b|\blbs?\b|\binch|[\d¼⅓½]+ cups? of/, r.id);
+});
 test('full flow', async () => {
   for (const p of ['library', 'plan?from=2027-01-01&to=2027-01-02', 'events', 'log?from=2027-01-01&to=2027-01-02', 'ha/sensors', 'users']) assert.equal((await call('GET', p)).s, 401, p);
   const me = { username: 'one', name: 'One', password: 'longenough1' };
@@ -45,6 +48,10 @@ test('full flow', async () => {
   const slot = async () => (await call('GET', 'plan?from=2027-01-12&to=2027-01-12', null, b)).j.find(x => x.meal === 'D').recipe;
   assert.equal(await slot(), 'lentil'); assert.equal((await call('POST', 'plan/week', { week: '2027-01-10', menu: 'reset' }, a)).s, 200); assert.notEqual(await slot(), 'lentil');
   assert.equal((await call('PUT', 'plan', { date: '2027-01-12', meal: 'D', recipe: 'constructor' }, a)).s, 400);
+  // a run swap changes every day of that dish, for that meal and week only
+  assert.equal((await call('PUT', 'plan/run', { week: '2027-01-10', meal: 'D', from: 'meatballs', to: 'nope' }, a)).s, 400);
+  assert.equal((await call('PUT', 'plan/run', { week: '2027-01-10', meal: 'D', from: 'meatballs', to: 'gyros' }, a)).j.changed, 4);
+  assert.deepEqual((await call('GET', 'plan?from=2027-01-11&to=2027-01-17', null, b)).j.filter(x => x.meal === 'D').map(x => x.recipe), ['chickpea', 'chickpea', 'chickpea', 'gyros', 'gyros', 'gyros', 'gyros']);
   // changing a variant touches only that recipe in that week
   const muffins = async (from, to) => (await call('GET', `plan?from=${from}&to=${to}`, null, b)).j.filter(x => x.meal === 'B').map(x => x.recipe);
   assert.equal((await call('PUT', 'plan/variant', { week: '2027-01-03', from: 'muffins', to: 'lentil' }, a)).s, 400);

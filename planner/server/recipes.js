@@ -34,7 +34,7 @@ R('bakedoats', 'Baked Berry Oatmeal', 'B', 'breakfast-oatmeal-bake-with-berries'
 3 T coconutoil melted
 2 t vanilla
 2 c berries`, [
-  'Heat the oven to 190°C (375°F) and spray a 23 cm square dish.', 'Mix the oats, cinnamon, baking powder and salt.', 'Stir in the coconut oil, maple syrup, eggs, vanilla and milk, then most of the berries.', 'Spread in the dish, scatter the rest of the berries on top and bake 30–45 minutes until lightly browned with crisp edges.', 'Rest 10 minutes, then cut into 6. Good with a spoon of vanilla yoghurt.']);
+  'Heat the oven to 190°C and spray a 23 cm square dish.', 'Mix the oats, cinnamon, baking powder and salt.', 'Stir in the coconut oil, maple syrup, eggs, vanilla and milk, then most of the berries.', 'Spread in the dish, scatter the rest of the berries on top and bake 30–45 minutes until lightly browned with crisp edges.', 'Rest 10 minutes, then cut into 6. Good with a spoon of vanilla yoghurt.']);
 R('scones', 'Lemon Blueberry Scones', 'B', 'glazed-lemon-blueberry-scones-recipe', { serves: 16, suggest: 2, kcal: 140, prep: 10, cook: 17, unit: 'scone', frz: 'Freeze unglazed, then glaze after thawing.' }, `
 3 c flour
 0.5 c bsugar or zero-calorie brown sugar
@@ -47,7 +47,7 @@ R('scones', 'Lemon Blueberry Scones', 'B', 'glazed-lemon-blueberry-scones-recipe
 0.5 c blueberry fresh or frozen
 #Glaze
 0.5 c psugar`, [
-  'Heat the oven to 190°C (375°F) and line a tray.', 'Whisk the flour, sugar, baking powder, bicarb, salt and lemon zest.', 'Rub in the butter with your fingers until the bits are pea-sized.', 'Mix the yoghurt with 1 tsp lemon juice and 120 ml cold water (for the full batch of 16), then stir into the flour until it just comes together. Fold in the blueberries.', 'On a floured surface shape two discs and cut each into 8 wedges (fewer for a smaller batch).', 'Space them slightly apart and bake 15–17 minutes until pale gold. Cool.', 'Stir lemon juice into the icing sugar a little at a time until just runny. Drizzle over cold scones in several thin passes.']);
+  'Heat the oven to 190°C and line a tray.', 'Whisk the flour, sugar, baking powder, bicarb, salt and lemon zest.', 'Rub in the butter with your fingers until the bits are pea-sized.', 'Mix the yoghurt with 5 ml lemon juice and 120 ml cold water (for the full batch of 16), then stir into the flour until it just comes together. Fold in the blueberries.', 'On a floured surface shape two discs and cut each into 8 wedges (fewer for a smaller batch).', 'Space them slightly apart and bake 15–17 minutes until pale gold. Cool.', 'Stir lemon juice into the icing sugar a little at a time until just runny. Drizzle over cold scones in several thin passes.']);
 R('eggbake', 'Sausage & Potato Breakfast Casserole', 'B', 'easy-recipe-for-breakfast-casserole', { serves: 8, suggest: 2, kcal: 131, prep: 10, cook: 50, unit: 'square', frz: 'Freeze cooled squares individually wrapped.' }, `
 - - spray
 1 ea potato sliced
@@ -59,8 +59,8 @@ R('eggbake', 'Sausage & Potato Breakfast Casserole', 'B', 'easy-recipe-for-break
 0.5 t salt
 0.25 t bpepper
 0.5 c cheddar`, [
-  'Heat the oven to 190°C (375°F). Spray a 23 × 33 cm dish (use a smaller one for a half batch).', 'Cook the potato and sausage in a covered, sprayed pan over medium heat for 10 minutes.', 'Add the pepper for 5–6 minutes, then the tomato for 2–3 more. Tip into the dish.', 'Whisk the eggs, milk, salt and pepper, pour over slowly and top with cheese.', 'Bake 32–35 minutes until a knife in the centre comes out clean. Stand 8–10 minutes before cutting.']);
-R('oats', 'Easy Overnight Oats', 'B', 'easy-overnight-oats-recipes', { serves: 1, kcal: 120, prep: 5, cook: 0, unit: 'jar', keep: 4, tip: 'Calories are for plain oats. Any fruit (¼ cup), nuts (1 tbsp) and sweetener (1 tsp) work: berries, figs, mango, grated apple, walnuts, peanut butter, honey.' }, `
+  'Heat the oven to 190°C. Spray a 23 × 33 cm dish (use a smaller one for a half batch).', 'Cook the potato and sausage in a covered, sprayed pan over medium heat for 10 minutes.', 'Add the pepper for 5–6 minutes, then the tomato for 2–3 more. Tip into the dish.', 'Whisk the eggs, milk, salt and pepper, pour over slowly and top with cheese.', 'Bake 32–35 minutes until a knife in the centre comes out clean. Stand 8–10 minutes before cutting.']);
+R('oats', 'Easy Overnight Oats', 'B', 'easy-overnight-oats-recipes', { serves: 1, kcal: 120, prep: 5, cook: 0, unit: 'jar', keep: 4, tip: 'Calories are for plain oats. Any fruit (about 40 g), nuts (about 10 g) and sweetener (5 ml) work: berries, figs, mango, grated apple, walnuts, peanut butter, honey.' }, `
 0.5 c oats
 1 c almondmilk
 0.125 t salt
@@ -78,7 +78,7 @@ R('waffles', 'Light Waffles', 'B', 'the-best-waffle-recipe', { serves: 10, sugge
 2 T coconutoil melted
 1.75 c almondmilk
 2 ea egg`, [
-  'Heat the waffle maker.', 'Whisk the flour, baking powder and salt in one bowl and everything else in another.', 'Combine the two until just mixed.', 'Cook about ⅓ cup of batter per waffle until golden outside.', 'Cool on a rack so they stay crisp. A full batch makes 10.']);
+  'Heat the waffle maker.', 'Whisk the flour, baking powder and salt in one bowl and everything else in another.', 'Combine the two until just mixed.', 'Cook about 80 ml of batter per waffle until golden outside.', 'Cool on a rack so they stay crisp. A full batch makes 10.']);
 R('bwraps', 'Spinach & Egg Breakfast Wraps', 'B', 'easy-breakfast-wrap-recipe', { serves: 4, kcal: 284, prep: 5, cook: 10, unit: 'wrap', frz: 'Leave the tomato out of wraps you freeze and add it fresh.' }, `
 - - spray
 2 c spinach
@@ -100,7 +100,7 @@ const gran = `
 0.5 c applesauce
 0.5 t vanilla
 0.125 t salt`;
-const granSteps = x => ['Heat the oven to 180°C (350°F).', `Mix everything${x || ''} in a 23 cm square dish.`, 'Bake 15–18 minutes, stirring twice, until golden.', 'Leave uncovered overnight to crisp up, then keep in an airtight jar for up to a week.'];
+const granSteps = x => ['Heat the oven to 180°C.', `Mix everything${x || ''} in a 23 cm square dish.`, 'Bake 15–18 minutes, stirring twice, until golden.', 'Leave uncovered overnight to crisp up, then keep in an airtight jar for up to a week.'];
 const granO = { serves: 6, kcal: 203, prep: 5, cook: 18, keep: 7, shelf: true, tip: 'Calories are for the basic granola; add-ins are extra. Serve with yoghurt or milk.' };
 const G5 = 'healthy-homemade-granola-recipe';
 R('granola', 'Basic Granola', 'B', G5, { ...granO, plan: false }, gran, granSteps());
@@ -130,9 +130,9 @@ R('pancakes', 'Cottage Cheese Pancakes', 'B', 'cottage-cheese-pancakes', { serve
 0.25 t salt
 - - spray
 ? 1 c berries to serve`, [
-  'Heat a non-stick pan over medium heat.', 'Mix the cottage cheese, eggs and maple syrup, then stir in the flour, baking powder and salt until just combined.', 'Spray the pan and use ¼ cup of batter per pancake.', 'Leave alone until bubbles form, flip, and cook until golden. Do not press them down.']);
+  'Heat a non-stick pan over medium heat.', 'Mix the cottage cheese, eggs and maple syrup, then stir in the flour, baking powder and salt until just combined.', 'Spray the pan and use 60 ml of batter per pancake.', 'Leave alone until bubbles form, flip, and cook until golden. Do not press them down.']);
 const EG = 'recipes-for-baked-eggs';
-R('hashcups', 'Baked Eggs in Hash Brown Cups', 'B', EG, { serves: 12, kcal: 136, prep: 15, cook: 40, unit: 'cup', frz: 'Whisk the eggs for any cups you will freeze, because whole yolks turn rubbery.' }, `
+R('hashcups', 'Baked Eggs in Hash Brown Cups', 'B', EG, { serves: 12, kcal: 136, prep: 15, cook: 40, unit: 'egg cup', frz: 'Whisk the eggs for any cups you will freeze, because whole yolks turn rubbery.' }, `
 570 g hashbrown
 1 ea pepper minced
 2 ea springonion sliced
@@ -141,7 +141,7 @@ R('hashcups', 'Baked Eggs in Hash Brown Cups', 'B', EG, { serves: 12, kcal: 136,
 12 ea egg
 - - salt
 - - bpepper`, [
-  'Heat the oven to 200°C (400°F) and grease a muffin tin well.', 'Mix the hash browns with most of the cheese and press into the base and sides of each cup.', 'Bake 25 minutes, then push the centres down with a spoon.', 'Add pepper and spring onion, crack in an egg, season and top with the last of the cheese.', 'Bake 12–15 minutes to your liking. Cool 10 minutes, then loosen with a knife.']);
+  'Heat the oven to 200°C and grease a muffin tin well.', 'Mix the hash browns with most of the cheese and press into the base and sides of each cup.', 'Bake 25 minutes, then push the centres down with a spoon.', 'Add pepper and spring onion, crack in an egg, season and top with the last of the cheese.', 'Bake 12–15 minutes to your liking. Cool 10 minutes, then loosen with a knife.']);
 R('hambake', 'Ham & Broccoli Egg Casserole', 'B', EG, { serves: 12, suggest: 2, kcal: 89, prep: 10, cook: 45, unit: 'piece', frz: 'Freeze cooled pieces individually wrapped.' }, `
 1 t oil
 1 ea pepper diced
@@ -153,8 +153,8 @@ R('hambake', 'Ham & Broccoli Egg Casserole', 'B', EG, { serves: 12, suggest: 2, 
 0.5 t salt
 0.25 t bpepper
 0.5 c cheddar`, [
-  'Heat the oven to 190°C (375°F) and grease a 23 × 33 cm dish.', 'Soften the pepper in the oil for 5–6 minutes, add the tomato for 2–3, then stir in the ham and broccoli off the heat.', 'Spread in the dish. Whisk the eggs, milk and seasoning, pour over and top with cheese.', 'Bake 32–35 minutes until set. Stand 10 minutes, then cut into 12.']);
-R('eggcups', 'Veggie & Goat Cheese Egg Cups', 'B', EG, { serves: 6, kcal: 108, prep: 15, cook: 20, unit: '2-cup serving', frz: 'Freeze cooled cups in a bag.' }, `
+  'Heat the oven to 190°C and grease a 23 × 33 cm dish.', 'Soften the pepper in the oil for 5–6 minutes, add the tomato for 2–3, then stir in the ham and broccoli off the heat.', 'Spread in the dish. Whisk the eggs, milk and seasoning, pour over and top with cheese.', 'Bake 32–35 minutes until set. Stand 10 minutes, then cut into 12.']);
+R('eggcups', 'Veggie & Goat Cheese Egg Cups', 'B', EG, { serves: 6, kcal: 108, prep: 15, cook: 20, unit: 'serving of 2 egg cups', frz: 'Freeze cooled cups in a bag.' }, `
 - - spray
 0.5 c pepper red, chopped
 0.25 c onion chopped
@@ -166,24 +166,24 @@ R('eggcups', 'Veggie & Goat Cheese Egg Cups', 'B', EG, { serves: 6, kcal: 108, p
 - - salt
 - - bpepper
 0.25 c goat crumbled`, [
-  'Heat the oven to 180°C (350°F) and spray a 12-cup muffin tin.', 'Share the chopped veg between the cups.', 'Whisk the eggs, whites, salt and pepper. Pour about 2 tbsp into each cup and top with a teaspoon of goat cheese.', 'Bake 20 minutes, then rest 5 minutes in the tin.']);
+  'Heat the oven to 180°C and spray a 12-cup muffin tin.', 'Share the chopped veg between the cups.', 'Whisk the eggs, whites, salt and pepper. Pour about 30 ml into each cup and top with about 3 g of goat cheese.', 'Bake 20 minutes, then rest 5 minutes in the tin.']);
 R('scrambled', 'Oven Scrambled Eggs', 'B', EG, { serves: 4, kcal: 155, prep: 5, cook: 20, keep: 0, plan: false }, `
 1 T butter melted
 8 ea egg
 2 T milk
 0.5 t salt
-0.25 t bpepper`, ['Heat the oven to 180°C (350°F) and coat a 23 cm dish with the butter.', 'Whisk the eggs and seasoning, then the milk, and pour in.', 'Bake 10 minutes, stir, and bake 10–15 more until set.']);
+0.25 t bpepper`, ['Heat the oven to 180°C and coat a 23 cm dish with the butter.', 'Whisk the eggs and seasoning, then the milk, and pour in.', 'Bake 10 minutes, stir, and bake 10–15 more until set.']);
 R('ovenfried', 'Oven Fried Eggs', 'B', EG, { serves: 10, kcal: 108, prep: 10, cook: 5, keep: 0, unit: 'egg', plan: false }, `
 10 ea egg
 3 T oil
 - - salt
-- - bpepper`, ['Heat a rimmed tray in the oven at 220°C (425°F).', 'Crack the eggs into a jug without breaking the yolks.', 'Oil the hot tray and pour the eggs on one at a time.', 'Bake about 5 minutes until the whites set. Season.']);
+- - bpepper`, ['Heat a rimmed tray in the oven at 220°C.', 'Crack the eggs into a jug without breaking the yolks.', 'Oil the hot tray and pour the eggs on one at a time.', 'Bake about 5 minutes until the whites set. Season.']);
 R('hardboiled', 'Oven Hard-Boiled Eggs', 'B', EG, { serves: 12, kcal: 63, prep: 2, cook: 30, unit: 'egg', plan: false }, `
-12 ea egg`, ['Heat the oven to 180°C (350°F) and sit one egg in each muffin cup.', 'Bake 30 minutes.', 'Cool in iced water for 10 minutes before peeling.']);
+12 ea egg`, ['Heat the oven to 180°C and sit one egg in each muffin cup.', 'Bake 30 minutes.', 'Cool in iced water for 10 minutes before peeling.']);
 R('poached', 'Oven Poached Eggs', 'B', EG, { serves: 12, kcal: 63, prep: 5, cook: 10, keep: 0, unit: 'egg', plan: false }, `
 12 ea egg
 - - salt
-- - bpepper`, ['Heat the oven to 180°C (350°F). Put 1 tbsp water in each muffin cup.', 'Crack an egg into each and season.', 'Bake about 9 minutes: set whites, runny yolks.', 'Stand a minute or two, lift out with a slotted spoon and pat dry.']);
+- - bpepper`, ['Heat the oven to 180°C. Put 15 ml water in each muffin cup.', 'Crack an egg into each and season.', 'Bake about 9 minutes: set whites, runny yolks.', 'Stand a minute or two, lift out with a slotted spoon and pat dry.']);
 R('benedict', 'Baked Eggs Benedict', 'B', EG, { serves: 4, kcal: 329, prep: 5, cook: 15, keep: 0, plan: false }, `
 2 ea muffin
 4 ea egg oven poached (see that recipe)
@@ -214,7 +214,7 @@ R('shakshuka', 'Oven Shakshuka', 'B', EG, { serves: 4, kcal: 236, prep: 10, cook
 800 g tintom
 4 ea egg
 2 T feta crumbled
-0.333 c parsley chopped`, ['Mix the yoghurt, garlic salt, dill and 1 tbsp water.', 'Heat the oven to 190°C (375°F). Combine the oil, onion, pepper, tomatoes, salt and pepper in an ovenproof pan and cook in the oven 5 minutes, stirring once.', 'Stir in the garlic and spices.', 'Make four wells, crack in the eggs and bake 7–10 minutes until just set.', 'Finish with feta, parsley and the yoghurt sauce.']);
+0.333 c parsley chopped`, ['Mix the yoghurt, garlic salt, dill and 15 ml water.', 'Heat the oven to 190°C. Combine the oil, onion, pepper, tomatoes, salt and pepper in an ovenproof pan and cook in the oven 5 minutes, stirring once.', 'Stir in the garlic and spices.', 'Make four wells, crack in the eggs and bake 7–10 minutes until just set.', 'Finish with feta, parsley and the yoghurt sauce.']);
 const muff = `
 2 ea banana very ripe
 1 c yogurt
@@ -228,8 +228,8 @@ const muffTop = `
 ? 3 T coconutsugar
 ? 0.25 c oats
 ? 0.25 c walnut chopped`;
-const muffO = { serves: 10, suggest: 2, kcal: 75, prep: 5, cook: 15, keep: 7, unit: 'muffin', pdf: true, frz: 'They last 7 days in the fridge or a month in the freezer.', tip: 'If the bananas are not very ripe, add ¼ cup coconut sugar per 10 muffins.' };
-const muffS = x => ['Heat the oven to 200°C (400°F) and line a muffin tin.', 'Blend the bananas, yoghurt, eggs, vanilla, oats, baking powder and bicarb until smooth.', `Fold in the ${x}.`, 'Fill the cases, add any topping and bake 15 minutes until set and lightly browned.', 'Cool 5 minutes in the tin, then on a rack.'];
+const muffO = { serves: 10, suggest: 2, kcal: 75, prep: 5, cook: 15, keep: 7, unit: 'muffin', pdf: true, frz: 'They last 7 days in the fridge or a month in the freezer.', tip: 'If the bananas are not very ripe, add 40 g coconut sugar per 10 muffins.' };
+const muffS = x => ['Heat the oven to 200°C and line a muffin tin.', 'Blend the bananas, yoghurt, eggs, vanilla, oats, baking powder and bicarb until smooth.', `Fold in the ${x}.`, 'Fill the cases, add any topping and bake 15 minutes until set and lightly browned.', 'Cool 5 minutes in the tin, then on a rack.'];
 R('muffins', 'Blueberry Oatmeal Muffins', 'B', '', muffO, muff + `
 0.5 c blueberry` + muffTop, muffS('blueberries'));
 R('muffins-lemon', 'Lemon Blueberry Oatmeal Muffins', 'B', '', muffO, muff + `
@@ -239,7 +239,7 @@ R('muffins-choc', 'Chocolate Chip Oatmeal Muffins', 'B', '', muffO, muff + `
 0.5 c choc` + muffTop, muffS('chocolate chips'));
 R('muffins-cran', 'Cranberry Oatmeal Muffins', 'B', '', muffO, muff + `
 0.333 c cranberry` + muffTop, muffS('cranberries'));
-R('berryoats', 'Berry & Almond Butter Overnight Oats', 'B', '', { serves: 1, kcal: 193, prep: 5, cook: 0, keep: 4, unit: 'jar', pdf: true, tip: 'Swap in apple, peach or banana, or add protein powder with an extra ¼ cup of milk per scoop.' }, `
+R('berryoats', 'Berry & Almond Butter Overnight Oats', 'B', '', { serves: 1, kcal: 193, prep: 5, cook: 0, keep: 4, unit: 'jar', pdf: true, tip: 'Swap in apple, peach or banana, or add protein powder with an extra 60 ml of milk per scoop.' }, `
 0.125 c blueberry
 0.333 c oats
 1 t chia
@@ -254,7 +254,7 @@ const wsteps = ['Lay the tortilla flat and cover with the lettuce.', 'Add the pr
 R('w-ranch', 'Ranch Chicken Wraps', 'L', W5, { ...wo, kcal: 459 }, `
 1 ea wwtortilla
 0.2 ea romaine 2 leaves per wrap
-0.5 c chicken cooked and shredded
+0.5 c chicken raw weight, cooked and shredded
 0.25 ea pepper sliced
 0.5 ea carrot in strips
 0.25 ea cucumber in strips
@@ -264,7 +264,7 @@ const wk = { tip: 'The site lists one calorie figure (459) for all its tortilla 
 R('w-buffalo', 'Buffalo Chicken Wraps', 'L', W5, { ...wo, ...wk, kcal: 459 }, `
 1 ea wwtortilla
 0.2 ea romaine 2 leaves per wrap
-0.5 c chicken cooked and shredded
+0.5 c chicken raw weight, cooked and shredded
 0.5 ea carrot in strips
 1 ea celery in strips
 1 T hotsauce
@@ -280,7 +280,7 @@ R('w-caesar', 'Caesar Salad Wraps', 'L', W5, { ...wo, ...wk, kcal: 459 }, `
 1 ea wwtortilla
 0.2 ea romaine 2 leaves per wrap
 1 ea kale large leaf, rib removed
-? 0.5 c chicken cooked
+? 0.5 c chicken raw weight, cooked
 0.5 ea avocado sliced
 ? 0.125 c crouton
 2 T caesar`, wsteps);
@@ -338,7 +338,7 @@ const teri = `
 2 t ginger grated
 2 ea garlic grated
 2 t cornstarch`;
-const RICE = 'Simmer the rice, covered, in twice its volume of water until absorbed, about 30 minutes for brown.';
+const RICE = 'Simmer the rice, covered, in 250 ml of water per 100 g of rice until absorbed, about 30 minutes for brown.';
 R('meatballs', 'Teriyaki Turkey Meatball Boxes', 'LD', 'turkey-meatball-meal-prep-lunch', { serves: 3, kcal: 345, prep: 10, cook: 30, frz: 'Freeze the rice and sauced meatballs. Add the broccoli when reheating.' }, teri + `
 #Meatballs
 454 g turkeymince or chicken mince
@@ -348,8 +348,8 @@ R('meatballs', 'Teriyaki Turkey Meatball Boxes', 'LD', 'turkey-meatball-meal-pre
 1 t sesame
 #Boxes
 0.5 c rice
-3 c broccoli florets`, ['Heat the oven to 200°C (400°F) and line a tray.', 'Stir the sauce ingredients with 60 ml water (per 3 servings) over medium heat until thick.', 'Gently mix the mince, egg, panko, spring onion and 2 tbsp of the sauce. Do not overwork it.', 'Roll about 7 small meatballs per serving and bake 25 minutes until cooked through.', RICE, 'Pack meatballs, sauce, sesame seeds, rice and raw broccoli, which steams when you reheat the box.']);
-R('jars', 'Layered Salad Jars', 'LD', 'vegetarian-meal-prep-salad-jars', { serves: 3, kcal: 293, prep: 15, cook: 0, unit: 'jar', keep: 4, pdf: true, prepAhead: 'Jars last 2–4 days. Hold back the ingredients for later days and fill a second round midweek.', tip: 'Boost protein with 1 cup of cooked chicken, steak, prawns or baked tofu per 3 jars.' }, `
+3 c broccoli florets`, ['Heat the oven to 200°C and line a tray.', 'Stir the sauce ingredients with 60 ml water (per 3 servings) over medium heat until thick.', 'Gently mix the mince, egg, panko, spring onion and 30 ml of the sauce (per 3 servings). Do not overwork it.', 'Roll about 7 small meatballs per serving and bake 25 minutes until cooked through.', RICE, 'Pack meatballs, sauce, sesame seeds, rice and raw broccoli, which steams when you reheat the box.']);
+R('jars', 'Layered Salad Jars', 'LD', 'vegetarian-meal-prep-salad-jars', { serves: 3, kcal: 293, prep: 15, cook: 0, unit: 'jar', keep: 4, pdf: true, prepAhead: 'Jars last 2–4 days. Hold back the ingredients for later days and fill a second round midweek.', tip: 'Boost protein with about 140 g of cooked chicken, steak, prawns or baked tofu per 3 jars.' }, `
 0.75 c clubdress
 1 ea pepper red, chopped
 0.5 ea redonion sliced
@@ -360,7 +360,7 @@ R('jars', 'Layered Salad Jars', 'LD', 'vegetarian-meal-prep-salad-jars', { serve
 1 ea chickpeas drained and rinsed
 1 c corn
 0.25 c sunflower
-1 ea romaine chopped`, ['Line up clean 1-litre jars and put ¼ cup dressing in each.', 'Layer the veg in the listed order, crunchiest first, so it shields the leaves from the dressing.', 'Add the chickpeas, corn and seeds, then the lettuce and any protein on top.', 'Seal and refrigerate. Tip into a bowl to eat.']);
+1 ea romaine chopped`, ['Line up clean 1-litre jars and put 60 ml dressing in each.', 'Layer the veg in the listed order, crunchiest first, so it shields the leaves from the dressing.', 'Add the chickpeas, corn and seeds, then the lettuce and any protein on top.', 'Seal and refrigerate. Tip into a bowl to eat.']);
 R('mexbowl', 'Mexican Chicken Protein Bowls', 'LD', 'meal-prep-mexican-chicken-protein-bowls', { serves: 3, kcal: 333, prep: 10, cook: 30, frz: 'Freeze the chicken, rice, beans and corn. Add the lettuce fresh.', tip: 'Good with salsa, avocado, coriander or Greek yoghurt.' }, `
 - - spray
 2 ea chicken in thin fillets
@@ -391,7 +391,7 @@ R('slaw', 'Chicken Quinoa Slaw', 'LD', 'meal-prep-chicken-quinoa-slaw', { serves
 1 T soy
 1 t sesameoil
 2 T lemon juice
-1 t sriracha`, ['Whisk the dressing with 2 tbsp water. Coat the chicken in 2 tbsp of it and marinate 10–30 minutes.', 'Cook the chicken in a hot sprayed pan 5–8 minutes a side. Cool and slice.', 'Rinse the quinoa and simmer, covered, in twice its volume of water until absorbed.', 'Toss the cabbage, carrot and seeds with the rest of the dressing.', 'Pack the quinoa, chicken and slaw. Good hot or cold.']);
+1 t sriracha`, ['Whisk the dressing with 30 ml water (per 3 servings). Coat the chicken in 30 ml of it and marinate 10–30 minutes.', 'Cook the chicken in a hot sprayed pan 5–8 minutes a side. Cool and slice.', 'Rinse the quinoa and simmer, covered, in 280 ml of water per 100 g until absorbed.', 'Toss the cabbage, carrot and seeds with the rest of the dressing.', 'Pack the quinoa, chicken and slaw. Good hot or cold.']);
 R('buddha', 'Vegan Buddha Bowls', 'LD', 'vegan-buddah-bowl-recipe', { serves: 2, kcal: 376, prep: 10, cook: 30, prepAhead: 'Cut the avocado on the day.' }, `
 0.333 c quinoa
 1 ea broccoli large head
@@ -401,7 +401,7 @@ R('buddha', 'Vegan Buddha Bowls', 'LD', 'vegan-buddah-bowl-recipe', { serves: 2,
 1 ea avocado
 1 c cherrytom
 2 t sesame
-0.25 c tahinidress`, ['Heat the oven to 230°C (450°F), line a tray and cook the quinoa.', 'Cut off the broccoli florets, then peel and grate the stem.', 'Spray the sweet potato and roast 15 minutes. Flip, add the florets and roast 15 more.', 'Build bowls with quinoa, roast veg, grated stem, cabbage, avocado, tomatoes and sesame.', 'Drizzle with dressing. Good hot or cold.']);
+0.25 c tahinidress`, ['Heat the oven to 230°C, line a tray and cook the quinoa.', 'Cut off the broccoli florets, then peel and grate the stem.', 'Spray the sweet potato and roast 15 minutes. Flip, add the florets and roast 15 more.', 'Build bowls with quinoa, roast veg, grated stem, cabbage, avocado, tomatoes and sesame.', 'Drizzle with dressing. Good hot or cold.']);
 R('ricebowl', 'Butternut & Kale Rice Bowls', 'LD', 'healthy-vegan-rice-bowls', { serves: 2, kcal: 438, prep: 10, cook: 30, prepAhead: 'Cut the avocado on the day.', tip: 'Add shredded chicken, baked tofu or walnuts for more protein.' }, `
 #Dressing
 1 ea orange juiced
@@ -421,7 +421,7 @@ R('ricebowl', 'Butternut & Kale Rice Bowls', 'LD', 'healthy-vegan-rice-bowls', {
 0.5 c rice
 2 c kale sliced
 0.5 ea avocado sliced
-? 2 T hemp`, ['Whisk all the dressing ingredients except the oil, then whisk the oil in slowly.', 'Heat the oven to 200°C (400°F). Spray and season the butternut and carrots and roast 25–30 minutes until tender.', RICE, 'Top the rice with kale, roast veg and dressing, and toss lightly.', 'Finish with avocado and hemp hearts.']);
+? 2 T hemp`, ['Whisk all the dressing ingredients except the oil, then whisk the oil in slowly.', 'Heat the oven to 200°C. Spray and season the butternut and carrots and roast 25–30 minutes until tender.', RICE, 'Top the rice with kale, roast veg and dressing, and toss lightly.', 'Finish with avocado and hemp hearts.']);
 R('greekbox', 'Greek Chicken Boxes with Tzatziki', 'LD', 'greek-chicken-meal-prep-recipe', { serves: 3, kcal: 308, prep: 10, cook: 30, frz: 'Freeze only the chicken and rice. Make the veg and tzatziki fresh.' }, `
 #Chicken
 0.25 t garlicsalt
@@ -445,7 +445,7 @@ R('greekbox', 'Greek Chicken Boxes with Tzatziki', 'LD', 'greek-chicken-meal-pre
 ? 3 T olives
 ? 0.25 c redonion sliced
 ? 3 T feta`, ['Season the chicken with garlic salt and cook in a hot sprayed pan 5–8 minutes a side.', 'Squeeze over half a lemon, cool and chop.', RICE, 'Toss the rice with garlic salt, dill and the other half lemon.', 'Mix the tzatziki ingredients.', 'Box up the rice and chicken, with the veg and tzatziki in a separate tub if you will reheat.']);
-R('chickenstew', 'Creamy Chicken Stew', 'LD', 'creamy-chicken-stew-in-crockpot', { serves: 10, suggest: 2, kcal: 138, prep: 10, cook: 300, unit: 'cup', slow: true, pdf: true, frz: 'Freeze without the peas and add them when reheating.' }, `
+R('chickenstew', 'Creamy Chicken Stew', 'LD', 'creamy-chicken-stew-in-crockpot', { serves: 10, suggest: 2, kcal: 138, prep: 10, cook: 300, unit: '240 ml serving', slow: true, pdf: true, frz: 'Freeze without the peas and add them when reheating.' }, `
 1 ea onion diced
 3 ea carrot peeled and diced
 3 ea celery sliced
@@ -464,7 +464,7 @@ R('strawberry', 'Strawberry Spinach Chicken Salad', 'LD', 'strawberry-spinach-sa
 4 c spinach
 1 c strawberry sliced
 0.25 c walnut chopped
-1 c chicken cooked and shredded
+1 c chicken raw weight, cooked and shredded
 3 T blue crumbled
 #Balsamic vinaigrette
 2 T balsamic
@@ -516,7 +516,7 @@ R('burritobowl', 'Chicken Burrito Bowls', 'LD', 'healthy-chicken-burrito-bowl-re
 0.5 c cheddar or Mexican blend` + pico + `
 #Toppings (optional)
 ? 1 ea avocado
-? 0.25 c yogurt instead of sour cream`, ['For the pico, soak the onion and jalapeño in the lime juice while you chop, then mix in the tomato, coriander and a pinch of salt. Chill 30 minutes.', 'Simmer the rice, covered, in twice its volume of water until absorbed. Fluff and stir in the lime and coriander.', 'Cook the chicken with salt and pepper in a hot sprayed pan for 5 minutes. Add the corn and cook about 10 more until done.', 'Divide the rice, chicken, corn, beans, pico and lettuce between bowls and finish with cheese.']);
+? 0.25 c yogurt instead of sour cream`, ['For the pico, soak the onion and jalapeño in the lime juice while you chop, then mix in the tomato, coriander and a pinch of salt. Chill 30 minutes.', 'Simmer the rice, covered, in 250 ml of water per 100 g until absorbed. Fluff and stir in the lime and coriander.', 'Cook the chicken with salt and pepper in a hot sprayed pan for 5 minutes. Add the corn and cook about 10 more until done.', 'Divide the rice, chicken, corn, beans, pico and lettuce between bowls and finish with cheese.']);
 R('caprese', 'Quinoa Caprese Bowls', 'LD', 'healthy-vegetarian-meal-prep-recipe', { serves: 3, kcal: 297, prep: 5, cook: 15 }, `
 0.667 c quinoa
 3 c mozzballs or chopped mozzarella
@@ -526,7 +526,7 @@ R('caprese', 'Quinoa Caprese Bowls', 'LD', 'healthy-vegetarian-meal-prep-recipe'
 3 T balsamic
 1 T oil
 0.5 t salt
-0.5 t bpepper`, ['Shake the dressing with 3 tbsp water (per 3 servings).', 'Rinse the quinoa and simmer, covered, in twice its volume of water until absorbed. Cool.', 'Divide the quinoa between boxes and spoon over the dressing.', 'Top with mozzarella, tomatoes and basil. Eat cold.']);
+0.5 t bpepper`, ['Shake the dressing with 45 ml water (per 3 servings).', 'Rinse the quinoa and simmer, covered, in 280 ml of water per 100 g until absorbed. Cool.', 'Divide the quinoa between boxes and spoon over the dressing.', 'Top with mozzarella, tomatoes and basil. Eat cold.']);
 R('tacosalad', 'Taco Salad', 'LD', 'healthy-taco-salad-recipe', { serves: 4, kcal: 364, prep: 10, cook: 10, frz: 'Freeze the taco meat and beans. Make the salad fresh.' }, `
 454 g beefmince or turkey, chicken or plant-based
 1 T taco
@@ -555,7 +555,7 @@ R('millet', 'Millet, Spinach & Clementine Salad', 'L', 'vegan-salad-with-millet'
 10 ea cherrytom quartered
 0.1 ea redonion 2 thin rings per bowl
 1 ea clementine segmented
-2.5 T balsamicdress`, ['Simmer the millet in twice its volume of water on the lowest heat until absorbed, then chill.', 'Combine the millet, spinach, tomatoes, onion and clementine.', 'Dress just before eating.']);
+2.5 T balsamicdress`, ['Simmer the millet in 240 ml of water per 100 g on the lowest heat until absorbed, then chill.', 'Combine the millet, spinach, tomatoes, onion and clementine.', 'Dress just before eating.']);
 
 /* ───────────── Dinner ───────────── */
 R('ricesoup', 'Lemon Chicken & Rice Soup', 'D', 'chicken-rice-soup-with-lemon', { serves: 8, suggest: 2, kcal: 173, prep: 10, cook: 30, frz: 'Freeze the soup and rice separately, because the rice soaks up the broth.' }, `
@@ -574,8 +574,8 @@ R('ricesoup', 'Lemon Chicken & Rice Soup', 'D', 'chicken-rice-soup-with-lemon', 
 1 ea zucchini quartered and sliced
 2 ea lemon juiced
 - - salt
-- - bpepper`, ['Cook the rice, covered, in twice its volume of water.', 'In a big sprayed pot, cook the whole chicken breasts with the onion, carrots and celery for 10 minutes.', 'Add the garlic and herbs for 2 minutes, then the bay leaf and stock. Simmer about 10 minutes until the chicken is done.', 'Shred the chicken with two forks and return it with the baby marrow.', 'Discard the bay leaf. Off the heat, stir in the lemon juice and rice, and season.']);
-R('potroast', 'Mississippi Pot Roast Sandwiches', 'D', 'mississippi-pot-roast-sandwiches', { serves: 4, kcal: 411, prep: 10, cook: 480, unit: 'sandwich', slow: true, frz: 'Freeze the shredded beef. Toast the rolls on the day.', src2: SITE + 'mississippi-pot-roast-recipe/', tip: 'The site uses 1 cup of leftover pot roast for 4 sandwiches. The raw beef and seasoning here are scaled down from its pot roast recipe to give about that much.' }, `
+- - bpepper`, ['Cook the rice, covered, in 250 ml of water per 100 g.', 'In a big sprayed pot, cook the whole chicken breasts with the onion, carrots and celery for 10 minutes.', 'Add the garlic and herbs for 2 minutes, then the bay leaf and stock. Simmer about 10 minutes until the chicken is done.', 'Shred the chicken with two forks and return it with the baby marrow.', 'Discard the bay leaf. Off the heat, stir in the lemon juice and rice, and season.']);
+R('potroast', 'Mississippi Pot Roast Sandwiches', 'D', 'mississippi-pot-roast-sandwiches', { serves: 4, kcal: 411, prep: 10, cook: 480, unit: 'sandwich', slow: true, frz: 'Freeze the shredded beef. Toast the rolls on the day.', src2: SITE + 'mississippi-pot-roast-recipe/', tip: 'The site uses about 230 g of leftover pot roast for 4 sandwiches. The raw beef and seasoning here are scaled down from its pot roast recipe to give about that much.' }, `
 #Pot roast
 350 g chuck
 1 t ranchmix
@@ -583,7 +583,7 @@ R('potroast', 'Mississippi Pot Roast Sandwiches', 'D', 'mississippi-pot-roast-sa
 8 ea pepperoncini plus a splash of the brine
 #Sandwiches
 4 ea roll
-4 ea provolone`, ['Put the beef in the slow cooker with the ranch seasoning, gravy powder, pepperoncini and brine. Cook on low 8–10 hours or high 6–7. A small piece may be done sooner.', 'Shred with two forks, discarding the fat.', 'Heat the oven to 180°C (350°F). Halve the rolls, pull out a third of the soft inside and toast 5–10 minutes.', 'Fill with about ¼ cup hot beef, pepperoncini and cheese.']);
+4 ea provolone`, ['Put the beef in the slow cooker with the ranch seasoning, gravy powder, pepperoncini and brine. Cook on low 8–10 hours or high 6–7. A small piece may be done sooner.', 'Shred with two forks, discarding the fat.', 'Heat the oven to 180°C. Halve the rolls, pull out a third of the soft inside and toast 5–10 minutes.', 'Fill with about 60 g hot beef, pepperoncini and cheese.']);
 R('shepherds', 'Shepherd’s Pie', 'D', 'the-best-shepherds-pie-recipe', { serves: 6, kcal: 215, prep: 15, cook: 60, frz: 'Freeze whole or in portions once cold.' }, `
 - - spray
 3 ea potato large, peeled and quartered
@@ -596,7 +596,7 @@ R('shepherds', 'Shepherd’s Pie', 'D', 'the-best-shepherds-pie-recipe', { serve
 0.5 t bpepper divided
 0.25 c almondmilk
 0.25 c yogurt
-3 T gruyere grated`, ['Heat the oven to 200°C (400°F) and spray a baking dish.', 'Boil the potatoes about 20 minutes until tender. Save a cup of the water.', 'Meanwhile soften the onion for 10 minutes, brown the mince for 5, and stir in the veg and half the seasoning.', 'Add the Worcestershire sauce and stock and simmer uncovered 10 minutes.', 'Mash the potatoes with the milk, yoghurt, remaining seasoning and enough potato water to loosen.', 'Layer the meat, then the mash, then the cheese. Bake 30 minutes until browned and bubbling.']);
+3 T gruyere grated`, ['Heat the oven to 200°C and spray a baking dish.', 'Boil the potatoes about 20 minutes until tender. Save 250 ml of the water.', 'Meanwhile soften the onion for 10 minutes, brown the mince for 5, and stir in the veg and half the seasoning.', 'Add the Worcestershire sauce and stock and simmer uncovered 10 minutes.', 'Mash the potatoes with the milk, yoghurt, remaining seasoning and enough potato water to loosen.', 'Layer the meat, then the mash, then the cheese. Bake 30 minutes until browned and bubbling.']);
 const stewVeg = `
 2 t paprika
 3 ea garlic chopped
@@ -613,7 +613,7 @@ const stewVeg = `
 R('beefstew', 'Slow Cooker Beef Stew', 'D', '', { serves: 10, suggest: 2, kcal: 205, prep: 20, cook: 180, slow: true, pdf: true, frz: 'Freezes well. The potatoes soften a little.' }, `
 1 T oil
 454 g stewbeef in 2.5 cm cubes
-1 T flour` + stewVeg, ['Toss the beef in the flour and paprika. Brown it in batches in hot oil, moving it to the slow cooker as you go.', 'Add the garlic and all the veg.', 'Loosen the browned bits in the pan with a cup of stock, then pour that in with the rest of the stock, tomato paste, herbs and wine.', 'Cook on high 3 hours or low 6–9. Uncover for the last hour to thicken.']);
+1 T flour` + stewVeg, ['Toss the beef in the flour and paprika. Brown it in batches in hot oil, moving it to the slow cooker as you go.', 'Add the garlic and all the veg.', 'Loosen the browned bits in the pan with 250 ml of the stock, then pour that in with the rest of the stock, tomato paste, herbs and wine.', 'Cook on high 3 hours or low 6–9. Uncover for the last hour to thicken.']);
 R('beefstew-ip', 'Pressure Cooker Beef Stew', 'D', 'instant-pot-beef-stew-recipe', { serves: 10, suggest: 2, kcal: 172, prep: 10, cook: 40, frz: 'Freezes well. The potatoes soften a little.' }, `
 454 g stewbeef in 2.5 cm cubes` + stewVeg, ['Put everything in the pressure cooker.', 'Cook on high pressure for 30 minutes.', 'Let the pressure drop naturally for 10 minutes, then release the rest.', 'For a thicker sauce, sauté uncovered for 10 minutes.']);
 R('gyros', 'Greek Chicken Gyros', 'D', 'greek-chicken-gyros-recipe-with-tzatziki-sauce', { serves: 2, kcal: 326, prep: 15, cook: 23, frz: 'Freeze the cooked chicken, pepper and onion. Make the tzatziki and salad fresh.' }, `
@@ -646,7 +646,7 @@ R('gnocchi', 'Chicken Gnocchi Soup', 'D', '', { serves: 6, kcal: 289, prep: 10, 
 2 ea carrot peeled and sliced
 1 ea garlic minced
 1 t thyme
-4 c chicken cooked and chopped
+4 c chicken raw weight, cooked and chopped
 4 c chickenstock
 283 g gnocchi
 1 c almondmilk
@@ -667,13 +667,13 @@ R('chilimac', 'Chilli Mac & Cheese', 'D', '', { serves: 5, kcal: 269, prep: 10, 
 1 ea bay
 800 g tintom drained
 1 ea kidneybeans drained and rinsed
-0.5 c cheddar reduced fat`, ['Heat the oven to 180°C (350°F). Cook and drain the pasta.', 'Brown the turkey with the onion and pepper in a sprayed pot. Add the garlic and jalapeño for 2–3 minutes.', 'Stir in the spices, bay leaf, tomatoes and beans and simmer 15 minutes.', 'Remove the bay leaf, then mix in the pasta and half the cheese.', 'Move to a dish, top with the rest of the cheese and bake 10 minutes. On hot days, skip the oven and melt the cheese under a lid.']);
-R('pastabake', 'Tomato Mozzarella Pasta Bake', 'D', '', { serves: 4, kcal: 161, prep: 5, cook: 40, unit: 'cup', suggest: 2, pdf: true, frz: 'Freeze in portions.', tip: 'Homemade marinara is lower in sugar than most jars. The box size is not given in the PDF, so 227 g (8 oz) is assumed.' }, `
+0.5 c cheddar reduced fat`, ['Heat the oven to 180°C. Cook and drain the pasta.', 'Brown the turkey with the onion and pepper in a sprayed pot. Add the garlic and jalapeño for 2–3 minutes.', 'Stir in the spices, bay leaf, tomatoes and beans and simmer 15 minutes.', 'Remove the bay leaf, then mix in the pasta and half the cheese.', 'Move to a dish, top with the rest of the cheese and bake 10 minutes. On hot days, skip the oven and melt the cheese under a lid.']);
+R('pastabake', 'Tomato Mozzarella Pasta Bake', 'D', '', { serves: 4, kcal: 161, prep: 5, cook: 40, unit: '240 ml serving', suggest: 2, pdf: true, frz: 'Freeze in portions.', tip: 'Homemade marinara is lower in sugar than most jars. The box size is not given in the PDF, so 227 g is assumed.' }, `
 227 g pasta
 2 c marinara
 1 c mozz
-? 4 T parsley chopped`, ['Heat the oven to 190°C (375°F). Cook and drain the pasta.', 'Toss it with half the sauce.', 'Spoon into a 23 cm square dish and top with the rest of the sauce and the cheese.', 'Bake 30 minutes until melted. Scatter with parsley.']);
-R('potatosoup', 'Loaded Potato Soup', 'D', '', { serves: 5, kcal: 252, prep: 10, cook: 45, unit: '2-cup bowl', pdf: true, frz: 'May separate when thawed. Whisk or blend while reheating.', tip: 'Calories are without toppings. The PDF puts a fully loaded bowl at 435 kcal.' }, `
+? 4 T parsley chopped`, ['Heat the oven to 190°C. Cook and drain the pasta.', 'Toss it with half the sauce.', 'Spoon into a 23 cm square dish and top with the rest of the sauce and the cheese.', 'Bake 30 minutes until melted. Scatter with parsley.']);
+R('potatosoup', 'Loaded Potato Soup', 'D', '', { serves: 5, kcal: 252, prep: 10, cook: 45, unit: '480 ml bowl', pdf: true, frz: 'May separate when thawed. Whisk or blend while reheating.', tip: 'Calories are without toppings. The PDF puts a fully loaded bowl at 435 kcal.' }, `
 2 T butter
 1 ea onion chopped
 3 ea garlic minced
@@ -689,7 +689,7 @@ R('potatosoup', 'Loaded Potato Soup', 'D', '', { serves: 5, kcal: 252, prep: 10,
 ? 0.625 c cheddar
 ? 4 ea springonion sliced
 ? 0.333 c yogurt`, ['Soften the onion in the butter for 5 minutes, then add the garlic for a minute.', 'Stir in the flour and cook 3 minutes.', 'Add the potatoes, stock, milk and seasoning. Boil 10–15 minutes until tender.', 'Carefully blend half the soup with the lid vented, then stir it back in.', 'Simmer 10–15 more minutes and add toppings.', 'Slow cooker: cook the veg, stock and seasoning on high 3–4 hours or low 6–8, then blend with a butter, flour and milk sauce.']);
-R('pumpkinsoup', 'Curried Pumpkin Soup', 'D', '', { serves: 8, suggest: 3, kcal: 48, prep: 5, cook: 180, unit: 'cup', slow: true, pdf: true, frz: 'Freezes very well.', tip: 'One cup is only 48 kcal, so the PDF suggests bread or a triple serving at dinner.' }, `
+R('pumpkinsoup', 'Curried Pumpkin Soup', 'D', '', { serves: 8, suggest: 3, kcal: 48, prep: 5, cook: 180, unit: '240 ml serving', slow: true, pdf: true, frz: 'Freezes very well.', tip: 'One 240 ml serving is only 48 kcal, so the PDF suggests bread or a triple serving at dinner.' }, `
 2 ea onion diced
 2 ea garlic minced
 1 T curry
@@ -697,11 +697,11 @@ R('pumpkinsoup', 'Curried Pumpkin Soup', 'D', '', { serves: 8, suggest: 3, kcal:
 850 g pumpkin not pie filling
 1.5 c broth
 1 ea coconutmilk
-? - - chiliflakes`, ['Cook the onions and garlic in the covered slow cooker on high for 10 minutes.', 'Stir in the curry powder and cumin.', 'Add the pumpkin, stock and water (3 cups for the full batch of 8 cups).', 'Cook on low 6–8 hours or high 3–4.', 'Add half the coconut milk and blend smooth. Serve with the rest drizzled on top and chilli flakes.']);
+? - - chiliflakes`, ['Cook the onions and garlic in the covered slow cooker on high for 10 minutes.', 'Stir in the curry powder and cumin.', 'Add the pumpkin, stock and water (720 ml for the full batch of 8 servings).', 'Cook on low 6–8 hours or high 3–4.', 'Add half the coconut milk and blend smooth. Serve with the rest drizzled on top and chilli flakes.']);
 
 /* ───────────── Drinks ───────────── */
 const dO = { serves: 2, kcal: 7, prep: 5, cook: 0, keep: 2, unit: 'litre', pdf: true };
-const dS = ['Put the fruit and herbs in a 2-litre jug.', 'Press gently with a muddler or potato masher.', 'Top up with 2 litres of water and chill 2 hours before drinking.', 'No infuser jug? Float 3 cups of ice on top to hold the fruit under.'];
+const dS = ['Put the fruit and herbs in a 2-litre jug.', 'Press gently with a muddler or potato masher.', 'Top up with 2 litres of water and chill 2 hours before drinking.', 'No infuser jug? Float about 400 g of ice on top to hold the fruit under.'];
 R('d-lemonmint', 'Lemon Mint Water', 'W', '', dO, `
 1 ea lemon sliced
 1 ea mint bunch`, dS);

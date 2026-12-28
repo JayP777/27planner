@@ -14,6 +14,7 @@ const DIR = path.dirname(fileURLToPath(import.meta.url));
 const DATA = process.env.DATA_DIR || path.join(DIR, '../data');
 const PORT = Number(process.env.PORT || 8127);
 fs.mkdirSync(DATA, { recursive: true });
+const VERSION = JSON.parse(fs.readFileSync(path.join(DIR, '../package.json'), 'utf8')).version;
 let options = {}; try { options = JSON.parse(fs.readFileSync(path.join(DATA, 'options.json'), 'utf8')); } catch {}
 
 /* ── database ── */
@@ -119,7 +120,7 @@ const eventRow = b => {
   return [b.shared ? 1 : 0, text(b.title, 120, 'A title'), b.date, b.time || null, b.repeat || null, b.note || null];
 };
 const open = {
-  'GET /me': ({ req }) => { const u = userOf(req); return { user: u && pub(u), setup: noUsers(), ha: !!u && !!HA, household: u ? household() : undefined }; },
+  'GET /me': ({ req }) => { const u = userOf(req); return { user: u && pub(u), setup: noUsers(), ha: !!u && !!HA, version: u ? VERSION : undefined, household: u ? household() : undefined }; },
   async 'POST /setup'(ctx) {
     const { body: b, ip } = ctx; need(noUsers(), 'Already set up', 403); need(!limited('ip' + ip, 10), 'Too many tries. Wait 15 minutes.', 429);
     if (sha(String(b.code || '').trim()) !== sha(setupCode)) { fail('ip' + ip); throw new Err(403, 'That setup code is not right. It is in the planner log.'); }
@@ -146,7 +147,6 @@ const api = {
     const s = JSON.parse(u.settings);
     if (b.name !== undefined) run('UPDATE users SET name=? WHERE id=?', text(b.name, 40, 'Your name'), u.id);
     if (b.goal !== undefined) { need(b.goal >= 250 && b.goal <= 10000, 'Goal must be 250–10000 ml'); s.goal = Math.round(b.goal); }
-    if (b.units !== undefined) s.units = b.units === 'us' ? 'us' : 'metric';
     if (b.habits !== undefined) {
       need(Array.isArray(b.habits) && b.habits.length <= 12, 'Up to 12 habits');
       s.habits = b.habits.map(h => { need(/^[a-z0-9]{1,12}$/.test(h.id), 'Bad habit'); return { id: h.id, name: text(h.name, 40, 'A habit name') }; });
@@ -178,6 +178,11 @@ const api = {
     if (!b.recipe) run('DELETE FROM plan WHERE date=? AND meal=?', b.date, b.meal);
     else { need(BY_ID[b.recipe], 'Unknown recipe'); run('INSERT INTO plan VALUES(?,?,?) ON CONFLICT DO UPDATE SET recipe=excluded.recipe', b.date, b.meal, b.recipe); }
     return {};
+  },
+  // swap a dish on every day it is planned for that meal in one prep week
+  'PUT /plan/run': ({ body: b }) => {
+    const sun = sundayOf(b.week); need(['B', 'L', 'D', 'W'].includes(b.meal) && BY_ID[b.from] && BY_ID[b.to], 'Bad swap');
+    return { changed: Number(run('UPDATE plan SET recipe=? WHERE recipe=? AND meal=? AND date>? AND date<=?', b.to, b.from, b.meal, sun, addDays(sun, 7)).changes) };
   },
   'PUT /plan/variant': ({ body: b }) => {
     const sun = sundayOf(b.week), a = BY_ID[b.from], z = BY_ID[b.to]; need(a?.group && z?.group && a.group.id === z.group.id, 'Those are not variants of one recipe');

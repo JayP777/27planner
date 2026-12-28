@@ -12,7 +12,7 @@ A small, private website for a household of two: meals for every day of 2027, Su
 | Health check | `GET /health` returns `{"ok":true}`, no login needed |
 | Data | One SQLite file, `/data/planner.db`, in the add-on's private storage |
 | Built with | Node 24, no npm packages, no build step |
-| Status | Version 1.1.1. Running on the owner's Pi behind Nginx Proxy Manager since 1.0.0. |
+| Status | Version 1.2.0. Running on the owner's Pi behind Nginx Proxy Manager since 1.0.0. |
 
 ## Install on Home Assistant OS
 
