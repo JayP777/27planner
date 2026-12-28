@@ -1,0 +1,51 @@
+// Shopping items. key: [name, aisle, base, basePerCup, basePerEach, flags]
+// base is what we shop in: g, ml or ea. flags: s = store-cupboard staple.
+const P = 'Fruit & veg', M = 'Meat & fish', D = 'Dairy & eggs', B = 'Bakery', C = 'Tins, jars & sauces', G = 'Grains, nuts & baking', F = 'Frozen', S = 'Spices & seasoning', W = 'Drinks';
+export const AISLES = [P, M, D, B, F, G, C, W, S];
+const raw = {
+  onion: ['Onions', P, 'ea', 1], redonion: ['Red onion', P, 'ea', 1], springonion: ['Spring onions', P, 'ea', 8],
+  garlic: ['Garlic cloves', P, 'ea', 30], ginger: ['Fresh ginger', P, 'g', 96], pepper: ['Bell peppers', P, 'ea', 0.8],
+  jalapeno: ['Jalapeños', P, 'ea', 5], tomato: ['Tomatoes', P, 'ea', 1.1], cherrytom: ['Cherry tomatoes', P, 'g', 150, 15],
+  spinach: ['Baby spinach', P, 'g', 30], kale: ['Kale', P, 'g', 60, 40], arugula: ['Rocket (arugula)', P, 'g', 20], greens: ['Mixed salad greens', P, 'g', 30],
+  romaine: ['Romaine (cos) lettuce', P, 'ea', 0.17], cabbage: ['Red cabbage', P, 'g', 80],
+  broccoli: ['Broccoli', P, 'g', 90, 500], carrot: ['Carrots', P, 'ea', 2], celery: ['Celery stalks', P, 'ea', 2],
+  cucumber: ['Cucumbers', P, 'ea', 0.5], radish: ['Radishes', P, 'ea', 9], mushroom: ['White mushrooms', P, 'g', 75],
+  potato: ['Potatoes', P, 'g', 150, 210], sweetpotato: ['Sweet potatoes', P, 'ea', 1], butternut: ['Butternut squash', P, 'g', 140],
+  zucchini: ['Baby marrow (zucchini)', P, 'ea', 1], avocado: ['Avocados', P, 'ea', 1],
+  coriander: ['Fresh coriander (cilantro)', P, 'g', 16, 25], parsley: ['Fresh parsley', P, 'g', 30, 25], basil: ['Fresh basil', P, 'g', 24, 19, ],
+  mint: ['Fresh mint', P, 'g', 24, 19], rosemary: ['Fresh rosemary', P, 'g', 48, 19], thyme: ['Fresh thyme', P, 'g', 48, 19], oregano: ['Fresh oregano', P, 'g', 48, 19],
+  sage: ['Fresh sage leaves', P, 'ea', 48], dill: ['Fresh dill', P, 'g', 24, 19],
+  lemon: ['Lemons', P, 'ea', 5.3], lime: ['Limes', P, 'ea', 8], orange: ['Oranges', P, 'ea', 4], clementine: ['Clementines (naartjies)', P, 'ea', 3],
+  banana: ['Ripe bananas', P, 'ea', 2], strawberry: ['Strawberries', P, 'g', 150, 18], blueberry: ['Blueberries', P, 'g', 150], raspberry: ['Raspberries', P, 'g', 125],
+  berries: ['Mixed berries', P, 'g', 145], watermelon: ['Watermelon', P, 'g', 155],
+  chicken: ['Chicken breasts, boneless & skinless', M, 'g', 190, 220], turkeymince: ['Lean turkey mince', M, 'g'], beefmince: ['Extra-lean beef mince', M, 'g'],
+  stewbeef: ['Lean stewing beef', M, 'g'], chuck: ['Beef chuck roast', M, 'g'], sirloin: ['Sirloin steak', M, 'g'],
+  sausage: ['Turkey breakfast sausages', M, 'g', 200, 45], bacon: ['Bacon rashers', M, 'ea'], ham: ['Lean cooked ham', M, 'g', 140], backbacon: ['Back bacon slices', M, 'ea'],
+  turkey: ['Sliced turkey breast', M, 'g', 0, 25], salmon: ['Smoked salmon slices', M, 'ea'],
+  egg: ['Large eggs', D, 'ea'], milk: ['Milk', D, 'ml'], almondmilk: ['Unsweetened almond milk', D, 'ml'], butter: ['Unsalted butter', D, 'g', 227],
+  yogurt: ['Fat-free Greek yoghurt', D, 'g', 245], cottage: ['Low-fat cottage cheese', D, 'g', 225], creamcheese: ['Light cream cheese', D, 'g', 232],
+  cheddar: ['Mature cheddar, grated', D, 'g', 113], pepperjack: ['Pepper jack (or spicy cheddar)', D, 'g', 113], cheeseslice: ['Cheese slices', D, 'ea'], provolone: ['Provolone or mozzarella slices', D, 'ea'],
+  mozzballs: ['Mini mozzarella balls', D, 'g', 150], mozz: ['Low-fat mozzarella, grated', D, 'g', 113], feta: ['Feta', D, 'g', 150], goat: ['Goat cheese', D, 'g', 150], blue: ['Blue cheese', D, 'g', 135], gruyere: ['Gruyère', D, 'g', 108],
+  hashbrown: ['Hash browns (shredded potato)', F, 'g'], corn: ['Frozen sweetcorn', F, 'g', 145], peas: ['Frozen peas', F, 'g', 135], mixveg: ['Frozen mixed veg', F, 'g', 140],
+  tortilla: ['Large tortillas', B, 'ea'], wwtortilla: ['Whole-wheat tortillas (25 cm)', B, 'ea'], spinachwrap: ['Spinach wraps', B, 'ea'], roll: ['Sandwich rolls', B, 'ea'], bun: ['Burger buns', B, 'ea'], pita: ['Pitas or naan', B, 'ea'], muffin: ['Whole-wheat English muffins', B, 'ea'], crouton: ['Croutons', B, 'g', 30],
+  oats: ['Rolled oats', G, 'g', 90], flour: ['Plain flour', G, 'g', 125, 0, 's'], bsugar: ['Brown sugar', G, 'g', 200, 0, 's'], psugar: ['Icing sugar', G, 'g', 120, 0, 's'], coconutsugar: ['Coconut sugar', G, 'g', 160, 0, 's'],
+  bakingpowder: ['Baking powder', G, 'g', 220, 0, 's'], bakingsoda: ['Bicarbonate of soda', G, 'g', 240, 0, 's'], cornstarch: ['Cornflour (cornstarch)', G, 'g', 128, 0, 's'],
+  vanilla: ['Vanilla extract', G, 'ml', 0, 0, 's'], almondext: ['Almond extract', G, 'ml', 0, 0, 's'], coconutext: ['Coconut extract', G, 'ml', 0, 0, 's'],
+  rice: ['Rice (brown or white)', G, 'g', 190], quinoa: ['Quinoa', G, 'g', 170], millet: ['Millet', G, 'g', 200], lentils: ['Dried lentils', G, 'g', 195], pasta: ['High-protein or high-fibre pasta', G, 'g'], gnocchi: ['Potato gnocchi', G, 'g'], panko: ['Panko breadcrumbs', G, 'g', 55],
+  sunflower: ['Sunflower seeds', G, 'g', 140], flax: ['Flax seeds', G, 'g', 160], sesame: ['Sesame seeds', G, 'g', 144, 0, 's'], pumpkinseed: ['Pumpkin seeds', G, 'g', 130], hemp: ['Hemp hearts', G, 'g', 160], chia: ['Chia seeds', G, 'g', 170],
+  walnut: ['Walnuts', G, 'g', 117], almonds: ['Flaked almonds', G, 'g', 90], cashew: ['Cashews', G, 'g', 135], pecan: ['Pecans', G, 'g', 109], coconut: ['Unsweetened coconut flakes', G, 'g', 60],
+  almondbutter: ['Almond butter', G, 'g', 256], choc: ['Dark chocolate chips', G, 'g', 170], cranberry: ['Dried cranberries', G, 'g', 120], fdberry: ['Freeze-dried berries', G, 'g', 25],
+  blackbeans: ['Black beans (400 g tin)', C, 'ea', 0.6], chickpeas: ['Chickpeas (400 g tin)', C, 'ea', 0.6], kidneybeans: ['Kidney beans (400 g tin)', C, 'ea', 0.6], tintom: ['Chopped tomatoes, tinned', C, 'g', 240], pumpkin: ['Pumpkin purée, tinned', C, 'g', 245],
+  coconutmilk: ['Light coconut milk (400 ml tin)', C, 'ml', 240, 400], tompaste: ['Tomato paste', C, 'g', 260], currypaste: ['Curry paste', C, 'g', 256], applesauce: ['Unsweetened apple sauce', C, 'g', 245], marinara: ['Marinara (tomato pasta) sauce', C, 'g', 240],
+  olives: ['Kalamata olives', C, 'g', 135], pepperoncini: ['Pepperoncini, jar', C, 'ea'], broth: ['Vegetable stock', C, 'ml'], chickenstock: ['Low-salt chicken stock', C, 'ml'], beefstock: ['Beef stock', C, 'ml'], gravy: ['Au jus or brown gravy powder', C, 'g', 120],
+  ranch: ['Ranch dressing (light)', C, 'ml'], bluedip: ['Blue cheese dip (light)', C, 'ml'], clubdress: ['Club or honey-mustard dressing (light)', C, 'ml'], caesar: ['Caesar dressing (light)', C, 'ml'], hummus: ['Hummus', C, 'g', 245], vinaigrette: ['Lemon vinaigrette', C, 'ml'], balsamicdress: ['Balsamic vinaigrette', C, 'ml'], tahinidress: ['Lemon tahini dressing', C, 'ml'], sandwichsauce: ['Sandwich or BBQ sauce (light)', C, 'ml'],
+  soy: ['Low-salt soy sauce', C, 'ml', 0, 0, 's'], honey: ['Honey', C, 'g', 340, 0, 's'], maple: ['Maple syrup (or sugar-free)', C, 'ml', 0, 0, 's'], hotsauce: ['Hot sauce', C, 'ml', 0, 0, 's'], sriracha: ['Sriracha', C, 'ml', 0, 0, 's'], worcester: ['Worcestershire sauce', C, 'ml', 0, 0, 's'], dijon: ['Dijon mustard', C, 'g', 250, 0, 's'],
+  ricevinegar: ['Rice vinegar', C, 'ml', 0, 0, 's'], cidervinegar: ['Apple cider vinegar', C, 'ml', 0, 0, 's'], balsamic: ['Balsamic vinegar', C, 'ml', 0, 0, 's'],
+  oil: ['Olive oil', C, 'ml', 0, 0, 's'], spray: ['Olive oil spray', C, 'ea', 0, 1, 's'], sesameoil: ['Toasted sesame oil', C, 'ml', 0, 0, 's'], coconutoil: ['Coconut oil', C, 'g', 218, 0, 's'],
+  whitewine: ['White wine (or extra stock)', W, 'ml'], redwine: ['Red wine (or extra stock)', W, 'ml'],
+  salt: ['Salt', S, 'g', 290, 0, 's'], bpepper: ['Black pepper', S, 'g', 110, 0, 's'], cinnamon: ['Cinnamon', S, 'g', 125, 0, 's'], nutmeg: ['Nutmeg', S, 'g', 110, 0, 's'], cumin: ['Ground cumin', S, 'g', 100, 0, 's'], paprika: ['Paprika', S, 'g', 110, 0, 's'], cayenne: ['Cayenne pepper', S, 'g', 90, 0, 's'], chili: ['Chilli powder', S, 'g', 125, 0, 's'], curry: ['Curry powder', S, 'g', 100, 0, 's'],
+  garlicsalt: ['Garlic salt', S, 'g', 240, 0, 's'], garlicpowder: ['Garlic powder', S, 'g', 150, 0, 's'], taco: ['Taco seasoning', S, 'g', 120, 0, 's'], italian: ['Italian herbs', S, 'g', 50, 0, 's'], seasoning: ['Seasoning salt', S, 'g', 240, 0, 's'], ranchmix: ['Ranch seasoning', S, 'g', 120, 0, 's'], drydill: ['Dried dill', S, 'g', 50, 0, 's'], bay: ['Bay leaves', S, 'ea', 0, 1, 's'], chiliflakes: ['Chilli flakes', S, 'g', 85, 0, 's'],
+};
+export const ITEMS = {};
+for (const [k, [name, aisle, base, cup, each, flags]] of Object.entries(raw))
+  ITEMS[k] = { name, aisle, base, cup: cup || (base === 'ml' ? 240 : 0), each: each || (base === 'ea' ? 1 : 0), staple: flags === 's' };

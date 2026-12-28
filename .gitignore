@@ -1,0 +1,8 @@
+# Personal PDFs and local files stay off GitHub
+/Detox Drinks/
+/Low Calorie/
+*.pdf
+.claude/
+data/
+*.db
+.env

@@ -1,0 +1,12 @@
+# For running without Home Assistant's add-on system.
+services:
+  planner:
+    build: ./planner
+    restart: unless-stopped
+    ports: ["8127:8127"]
+    volumes: ["./data:/data"]
+    environment:
+      TZ: Africa/Johannesburg
+      # Optional, for Samsung Health. Create the token in your Home Assistant profile.
+      HA_URL: ${HA_URL:-}
+      HA_TOKEN: ${HA_TOKEN:-}
