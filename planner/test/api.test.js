@@ -60,6 +60,10 @@ test('full flow', async () => {
   await call('PUT', 'log', { date: day, key: 'weight', value: 80 }, a); await call('POST', 'ha/sync', {}, a); assert.equal((await logs()).weight, 80);
   // static files only, no escaping the folder
   for (const p of ['/server/server.js', '/..%2fserver/server.js', '/planner.db', '/__proto__']) assert.equal((await fetch(`http://127.0.0.1:${PORT}${p}`)).status, 404);
+  // the page links to versioned files, so a caching proxy cannot serve an old release
+  const page = await fetch(`http://127.0.0.1:${PORT}/`), links = (await page.text()).match(/(app\.js|style\.css)\?v=[a-f0-9]{10}/g);
+  assert.equal(links.length, 2); assert.match(page.headers.get('cache-control'), /no-cache/);
+  for (const l of links) assert.equal((await fetch(`http://127.0.0.1:${PORT}/${l}`)).status, 200);
   // password change signs out other sessions; guessing gets blocked
   const a2 = jar(await call('POST', 'login', { username: 'one', password: 'longenough1' }));
   assert.equal((await call('POST', 'password', { old: 'longenough1', password: 'longenough9' }, a)).s, 200); assert.equal((await call('GET', 'events', null, a2)).s, 401);

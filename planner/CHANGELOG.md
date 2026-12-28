@@ -1,3 +1,7 @@
+## 1.1.1
+
+- Updates now show up straight away, even when nginx or the phone has cached the previous version.
+
 ## 1.1.0
 
 - Recipes are marked "Meal prep" or "Make on the day", with a filter in Recipes and when swapping a meal.

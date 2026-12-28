@@ -12,7 +12,7 @@ A small, private website for a household of two: meals for every day of 2027, Su
 | Health check | `GET /health` returns `{"ok":true}`, no login needed |
 | Data | One SQLite file, `/data/planner.db`, in the add-on's private storage |
 | Built with | Node 24, no npm packages, no build step |
-| Status | Version 1.1.0. Running on the owner's Pi behind Nginx Proxy Manager since 1.0.0. |
+| Status | Version 1.1.1. Running on the owner's Pi behind Nginx Proxy Manager since 1.0.0. |
 
 ## Install on Home Assistant OS
 
@@ -111,6 +111,7 @@ npm test
 | The add-on will not start because of the port | Something else uses 8127. Change the host port under **Network**, and in nginx |
 | "Too many tries" when signing in | Wait 15 minutes, or restart the add-on |
 | nginx shows 502 Bad Gateway | Set the proxy host's Scheme to `http`, not `https`, and use the Pi's IP address with port 8127 |
+| An update is installed but phones show the old site | Fixed in 1.1.1. Turning off **Cache Assets** on the nginx proxy host is still a good idea |
 | Everyone gets blocked together | nginx is not sending `X-Forwarded-For` |
 | Someone forgot their password | The admin resets it in Settings → People. There is no reset for the admin's own password, so keep it safe |
 | No health sensors found | Turn them on in the Home Assistant phone app, then press **Find my sensors** again |

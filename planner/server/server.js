@@ -238,7 +238,9 @@ const api = {
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const files = {};
 for (const f of fs.readdirSync(path.join(DIR, '../public'))) { const b = fs.readFileSync(path.join(DIR, '../public', f)); files['/' + f] = asset(b, TYPES[path.extname(f)]); }
-files['/'] = files['/index.html'];
+// Proxies and phones may hold on to these files, so their address changes whenever their contents do.
+const page = files['/index.html'].buf.toString().replace(/(href|src)="(app\.js|style\.css)"/g, (_, a, f) => `${a}="${f}?v=${files['/' + f].etag.slice(1, 11)}"`);
+files['/'] = files['/index.html'] = asset(Buffer.from(page), TYPES['.html']);
 const lib = asset(Buffer.from(LIB), 'application/json');
 function asset(buf, type) { return { type, buf, gz: type === 'image/png' ? null : zlib.gzipSync(buf), etag: `"${sha(buf).slice(0, 20)}"` }; }
 function sendAsset(req, res, a) {

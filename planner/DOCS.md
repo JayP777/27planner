@@ -13,7 +13,7 @@ A website of its own, on port 8127, with its own logins. It does not appear insi
 
 Give the planner its own subdomain, with HTTPS.
 
-**Nginx Proxy Manager:** add a proxy host with your subdomain, scheme `http`, the Pi's address and port `8127`. On the SSL tab choose a certificate and turn on **Force SSL**.
+**Nginx Proxy Manager:** add a proxy host with your subdomain, scheme `http`, the Pi's address and port `8127`. Leave **Cache Assets** off. On the SSL tab choose a certificate and turn on **Force SSL**.
 
 **Plain nginx:**
 
